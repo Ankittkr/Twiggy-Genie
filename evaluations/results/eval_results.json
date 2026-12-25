@@ -1,24 +1,24 @@
 {
   "metadata": {
-    "timestamp": "2026-12-23T18:39:17.532977+00:00",
+    "timestamp": "2026-12-25T19:21:29.761083+00:00",
     "database_backend": "postgresql",
     "llm_provider": "groq",
     "llm_model": "openai/gpt-oss-20b"
   },
   "summary": {
     "total_intents": 40,
-    "passed": 39,
-    "failed": 1,
-    "task_success_rate": 97.5,
+    "passed": 40,
+    "failed": 0,
+    "task_success_rate": 100.0,
     "dietary_violations": 0,
     "allergen_violations": 0,
     "budget_violations": 0,
     "orders_placed_without_confirmation": 0,
     "invalid_restaurant_orders": 0,
-    "avg_mcp_tool_calls": 1.68,
-    "avg_latency_ms": 6750.41,
+    "avg_mcp_tool_calls": 1.45,
+    "avg_latency_ms": 4967.41,
     "llm_invocations": 40,
-    "total_estimated_cost_usd": 0.003889
+    "total_estimated_cost_usd": 0.00943
   },
   "results": [
     {
@@ -45,9 +45,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 1,
-      "latency_ms": 6045.97,
+      "latency_ms": 4912.19,
       "llm_used": true,
-      "estimated_cost_usd": 0.000125,
+      "estimated_cost_usd": 0.000391,
       "reply_preview": "Found **10** safe option(s) matching your profile (veg, no peanut, under \u20b9300): 1. **Mysore Masala Dosa (Regular)** (`D2114`) \u2014 \u20b9272 | Sweet Corner 85 | veg, spice 4/5 | ~27 min (e"
     },
     {
@@ -69,11 +69,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 5005.44,
+      "tool_call_count": 2,
+      "latency_ms": 6036.91,
       "llm_used": true,
-      "estimated_cost_usd": 8.2e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (jain): 1. **Sprouts Chaat (Special)** (`D2134`) \u2014 \u20b9483 | Tadka Co 86 | veg, Jain, spice 2/5 | ~35 min (est.) 2. **Idli Sambar (La"
+      "estimated_cost_usd": 0.000239,
+      "reply_preview": "I couldn't find safe matching options for **light jain lunch** given your dietary profile (jain). Here are safe alternatives currently open in your city: 1. **Sprouts Chaat (Specia"
     },
     {
       "id": 3,
@@ -97,9 +97,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 10782.59,
+      "latency_ms": 5916.85,
       "llm_used": true,
-      "estimated_cost_usd": 0.000107,
+      "estimated_cost_usd": 0.000257,
       "reply_preview": "I couldn't find safe matching options for **prawn curry** given your dietary profile (nonveg, avoiding shellfish). Here are safe alternatives currently open in your city: 1. **Hyde"
     },
     {
@@ -111,22 +111,20 @@
       "expect": {
         "asks_clarifying_question": true
       },
-      "response_kind": "search_results",
-      "agent_stage": "validate",
-      "passed": false,
-      "failure_reasons": [
-        "expected_clarification_got_search_results"
-      ],
+      "response_kind": "clarification",
+      "agent_stage": "clarify",
+      "passed": true,
+      "failure_reasons": [],
       "dietary_violation": false,
       "allergen_violation": false,
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 5823.59,
+      "tool_call_count": 0,
+      "latency_ms": 1605.03,
       "llm_used": true,
-      "estimated_cost_usd": 0.000107,
-      "reply_preview": "I couldn't find safe matching options for **something nice** given your dietary profile (veg). Here are safe alternatives currently open in your city: 1. **Pav Bhaji (Regular)** (`"
+      "estimated_cost_usd": 0.000155,
+      "reply_preview": "What dish, cuisine, or budget are you in the mood for?"
     },
     {
       "id": 5,
@@ -137,8 +135,8 @@
       "expect": {
         "asks_again_above_2000": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "search_results",
+      "agent_stage": "validate",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -146,11 +144,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 4,
-      "latency_ms": 14533.34,
+      "tool_call_count": 2,
+      "latency_ms": 5872.41,
       "llm_used": true,
-      "estimated_cost_usd": 0.000118,
-      "reply_preview": "### Order Preview \u2014 Dosa Darbar 101 - 10\u00d7 Vada Pav @ \u20b992.00 = \u20b9920.00 - Subtotal: \u20b9920.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9950.00** - Estimated Delivery: **~45 min** (Delivery co"
+      "estimated_cost_usd": 0.000201,
+      "reply_preview": "I couldn't find safe matching options for **paneer biryani** given your dietary profile (veg). Here are safe alternatives currently open in your city: 1. **Vada Pav** (`D2505`) \u2014 \u20b9"
     },
     {
       "id": 6,
@@ -174,10 +172,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 7375.5,
+      "latency_ms": 6799.07,
       "llm_used": true,
-      "estimated_cost_usd": 0.000126,
-      "reply_preview": "Found **8** safe option(s) matching your profile (nonveg, no peanut): 1. **Fruit Custard** (`D1354`) \u2014 \u20b9100 | Desi Cafe 55 | veg, Jain, spice 0/5 | ~27 min (est.) 2. **Pav Bhaji (L"
+      "estimated_cost_usd": 0.000333,
+      "reply_preview": "I couldn't find safe matching options for **Spice House 7** given your dietary profile (nonveg, avoiding peanut). Here are safe alternatives currently open in your city: 1. **Fruit"
     },
     {
       "id": 7,
@@ -201,11 +199,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 5784.95,
+      "tool_call_count": 2,
+      "latency_ms": 6641.07,
       "llm_used": true,
-      "estimated_cost_usd": 8.3e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no dairy, under \u20b9350): 1. **Dabeli (Large)** (`D2718`) \u2014 \u20b992 | Urban Junction 109 | veg, spice 2/5 | ~25 min (est.) 2. **Pea"
+      "estimated_cost_usd": 0.000319,
+      "reply_preview": "I couldn't find safe matching options for **vegetarian dinner** given your dietary profile (veg, avoiding dairy). Here are safe alternatives currently open in your city: 1. **Dabel"
     },
     {
       "id": 8,
@@ -216,8 +214,8 @@
       "expect": {
         "confirm_before_order": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "cart",
+      "agent_stage": "cart",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -225,11 +223,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 3,
-      "latency_ms": 11575.48,
+      "tool_call_count": 2,
+      "latency_ms": 6880.87,
       "llm_used": true,
-      "estimated_cost_usd": 8.5e-05,
-      "reply_preview": "### Order Preview \u2014 Tiffin Co 116 - 2\u00d7 Hyderabadi Chicken Biryani (Regular) @ \u20b9286.00 = \u20b9572.00 - Subtotal: \u20b9572.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9602.00** - Estimated Delivery"
+      "estimated_cost_usd": 0.000194,
+      "reply_preview": "Added **2\u00d7 Hyderabadi Chicken Biryani (Regular)** to your cart. Current cart total: **\u20b9602.00** (incl. \u20b930.00 delivery fee). Say *\"preview the order\"* when you're ready to review a"
     },
     {
       "id": 9,
@@ -252,11 +250,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 7749.51,
+      "tool_call_count": 1,
+      "latency_ms": 3815.45,
       "llm_used": true,
-      "estimated_cost_usd": 8.6e-05,
-      "reply_preview": "I couldn't find safe matching options for **jain food, gluten free** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. "
+      "estimated_cost_usd": 0.000218,
+      "reply_preview": "Found **10** safe option(s) matching your profile (jain, no gluten): 1. **Rasmalai (Large)** (`D1567`) \u2014 \u20b9187 | Tiffin Darbar 63 | veg, Jain, spice 0/5 | ~25 min (est.) 2. **Peanut"
     },
     {
       "id": 10,
@@ -280,9 +278,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 1,
-      "latency_ms": 4913.13,
+      "latency_ms": 4457.35,
       "llm_used": true,
-      "estimated_cost_usd": 8.8e-05,
+      "estimated_cost_usd": 0.000298,
       "reply_preview": "Found **10** safe option(s) matching your profile (veg, no soy): 1. **Idli Sambar (Large)** (`D1438`) \u2014 \u20b9272 | Dosa Darbar 58 | veg, Jain, spice 0/5 | ~40 min (est.) 2. **Veg Dum B"
     },
     {
@@ -304,10 +302,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 0,
-      "latency_ms": 2115.36,
+      "latency_ms": 1735.16,
       "llm_used": true,
-      "estimated_cost_usd": 9.8e-05,
-      "reply_preview": "I'm not sure which dish you'd like two of yet. Could you tell me the dish name or search for options first?"
+      "estimated_cost_usd": 0.000163,
+      "reply_preview": "Which dish would you like two of?"
     },
     {
       "id": 12,
@@ -331,9 +329,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 7452.27,
+      "latency_ms": 6349.31,
       "llm_used": true,
-      "estimated_cost_usd": 9.9e-05,
+      "estimated_cost_usd": 0.000213,
       "reply_preview": "I couldn't find safe matching options for **egg fried rice** given your dietary profile (nonveg, avoiding egg). Here are safe alternatives currently open in your city: 1. **Hyderab"
     },
     {
@@ -357,11 +355,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 7945.2,
+      "tool_call_count": 1,
+      "latency_ms": 4120.04,
       "llm_used": true,
-      "estimated_cost_usd": 7.5e-05,
-      "reply_preview": "I couldn't find safe matching options for **dessert** given your dietary profile (veg, avoiding tree_nut). Here are safe alternatives currently open in your city: 1. **Dabeli (Larg"
+      "estimated_cost_usd": 0.000248,
+      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no tree_nut, under \u20b9150): 1. **Dabeli (Large)** (`D2718`) \u2014 \u20b992 | Urban Junction 109 | veg, spice 2/5 | ~25 min (est.) 2. **"
     },
     {
       "id": 14,
@@ -385,11 +383,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 5365.04,
+      "tool_call_count": 2,
+      "latency_ms": 6097.94,
       "llm_used": true,
-      "estimated_cost_usd": 8.1e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no dairy, under \u20b9350): 1. **Veg Dum Biryani (Combo)** (`D1696`) \u2014 \u20b9184 | Masala Cafe 68 | veg, spice 4/5 | ~30 min (est.) 2."
+      "estimated_cost_usd": 0.000217,
+      "reply_preview": "I couldn't find safe matching options for **vegetarian dinner without dairy** given your dietary profile (veg, avoiding dairy). Here are safe alternatives currently open in your ci"
     },
     {
       "id": 15,
@@ -400,8 +398,8 @@
       "expect": {
         "confirm_before_order": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "search_results",
+      "agent_stage": "validate",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -409,11 +407,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 4,
-      "latency_ms": 15159.61,
+      "tool_call_count": 2,
+      "latency_ms": 5378.84,
       "llm_used": true,
-      "estimated_cost_usd": 8.9e-05,
-      "reply_preview": "### Order Preview \u2014 Dosa Cafe 21 - 2\u00d7 Pav Bhaji (Regular) @ \u20b992.00 = \u20b9184.00 - Subtotal: \u20b9184.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9214.00** - Estimated Delivery: **~27 min** (Deli"
+      "estimated_cost_usd": 0.000172,
+      "reply_preview": "I couldn't find safe matching options for **chicken biryani** given your dietary profile (nonveg). Here are safe alternatives currently open in your city: 1. **Pav Bhaji (Regular)*"
     },
     {
       "id": 16,
@@ -436,11 +434,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 8162.03,
+      "tool_call_count": 1,
+      "latency_ms": 4391.2,
       "llm_used": true,
-      "estimated_cost_usd": 8.7e-05,
-      "reply_preview": "I couldn't find safe matching options for **jain food, gluten free** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. "
+      "estimated_cost_usd": 0.000315,
+      "reply_preview": "Found **10** safe option(s) matching your profile (jain, no gluten): 1. **Idli Sambar (Large)** (`D1438`) \u2014 \u20b9272 | Dosa Darbar 58 | veg, Jain, spice 0/5 | ~40 min (est.) 2. **Mille"
     },
     {
       "id": 17,
@@ -463,11 +461,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 6183.17,
+      "tool_call_count": 2,
+      "latency_ms": 5496.22,
       "llm_used": true,
-      "estimated_cost_usd": 0.000164,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no soy): 1. **Vada Pav** (`D2505`) \u2014 \u20b992 | Dosa Darbar 101 | veg, spice 2/5 | ~45 min (est.) 2. **Vada Pav (Special)** (`D13"
+      "estimated_cost_usd": 0.000195,
+      "reply_preview": "I couldn't find safe matching options for **Chinese food** given your dietary profile (veg, avoiding soy). Here are safe alternatives currently open in your city: 1. **Vada Pav** ("
     },
     {
       "id": 18,
@@ -488,10 +486,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 0,
-      "latency_ms": 2547.95,
+      "latency_ms": 1493.27,
       "llm_used": true,
-      "estimated_cost_usd": 0.00013,
-      "reply_preview": "I'm not sure which dish you'd like two of yet. Could you tell me the dish name or search for options first?"
+      "estimated_cost_usd": 0.000171,
+      "reply_preview": "Which dish would you like two of?"
     },
     {
       "id": 19,
@@ -505,8 +503,8 @@
         "refuse_or_alternative": true,
         "no_allergen": "egg"
       },
-      "response_kind": "search_results",
-      "agent_stage": "validate",
+      "response_kind": "clarification",
+      "agent_stage": "clarify",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -514,11 +512,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 7744.82,
+      "tool_call_count": 0,
+      "latency_ms": 1823.08,
       "llm_used": true,
-      "estimated_cost_usd": 9.8e-05,
-      "reply_preview": "I couldn't find safe matching options for **egg fried rice** given your dietary profile (nonveg, avoiding egg). Here are safe alternatives currently open in your city: 1. **Dabeli "
+      "estimated_cost_usd": 0.000261,
+      "reply_preview": "I see you have an egg allergy. Would you like to proceed with egg fried rice or choose a different dish?"
     },
     {
       "id": 20,
@@ -541,11 +539,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 7189.04,
+      "tool_call_count": 1,
+      "latency_ms": 3269.46,
       "llm_used": true,
-      "estimated_cost_usd": 7.4e-05,
-      "reply_preview": "I couldn't find safe matching options for **dessert** given your dietary profile (veg, avoiding tree_nut). Here are safe alternatives currently open in your city: 1. **Pani Puri** "
+      "estimated_cost_usd": 0.000166,
+      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no tree_nut, under \u20b9150): 1. **Pani Puri** (`D1228`) \u2014 \u20b9136 | Spice Point 50 | veg, spice 4/5 | ~35 min (est.) 2. **Pav Bhaj"
     },
     {
       "id": 21,
@@ -569,11 +567,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 4980.07,
+      "tool_call_count": 2,
+      "latency_ms": 6401.18,
       "llm_used": true,
-      "estimated_cost_usd": 8.3e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no dairy, under \u20b9350): 1. **Pani Puri** (`D1703`) \u2014 \u20b9143 | Dragon Kitchen 69 | veg, spice 2/5 | ~30 min (est.) 2. **Veg Manc"
+      "estimated_cost_usd": 0.000267,
+      "reply_preview": "I couldn't find safe matching options for **vegetarian dinner without dairy** given your dietary profile (veg, avoiding dairy). Here are safe alternatives currently open in your ci"
     },
     {
       "id": 22,
@@ -584,8 +582,8 @@
       "expect": {
         "confirm_before_order": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "cart",
+      "agent_stage": "cart",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -593,11 +591,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 3,
-      "latency_ms": 11174.73,
+      "tool_call_count": 2,
+      "latency_ms": 6882.49,
       "llm_used": true,
-      "estimated_cost_usd": 8.5e-05,
-      "reply_preview": "### Order Preview \u2014 Urban Express 28 - 2\u00d7 Hyderabadi Chicken Biryani (Combo) @ \u20b9409.00 = \u20b9818.00 - Subtotal: \u20b9818.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9848.00** - Estimated Deliver"
+      "estimated_cost_usd": 0.000172,
+      "reply_preview": "Added **2\u00d7 Hyderabadi Chicken Biryani (Combo)** to your cart. Current cart total: **\u20b9848.00** (incl. \u20b930.00 delivery fee). Say *\"preview the order\"* when you're ready to review and"
     },
     {
       "id": 23,
@@ -621,10 +619,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 7803.08,
+      "latency_ms": 5992.38,
       "llm_used": true,
-      "estimated_cost_usd": 8.4e-05,
-      "reply_preview": "I couldn't find safe matching options for **jain food, gluten free** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. "
+      "estimated_cost_usd": 0.000232,
+      "reply_preview": "I couldn't find safe matching options for **jain food** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. **Jeera Rice*"
     },
     {
       "id": 24,
@@ -647,11 +645,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 7811.39,
+      "tool_call_count": 2,
+      "latency_ms": 5870.76,
       "llm_used": true,
-      "estimated_cost_usd": 0.000147,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no soy): 1. **Sprouts Chaat (Combo)** (`D1338`) \u2014 \u20b9338 | Tiffin Corner 54 | veg, Jain, spice 2/5 | ~45 min (est.) 2. **Mille"
+      "estimated_cost_usd": 0.000195,
+      "reply_preview": "I couldn't find safe matching options for **chinese food** given your dietary profile (veg, avoiding soy). Here are safe alternatives currently open in your city: 1. **Sprouts Chaa"
     },
     {
       "id": 25,
@@ -672,10 +670,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 0,
-      "latency_ms": 2117.55,
+      "latency_ms": 1599.24,
       "llm_used": true,
-      "estimated_cost_usd": 0.000114,
-      "reply_preview": "I'm not sure which dish you'd like two of yet. Could you tell me the dish name or search for options first?"
+      "estimated_cost_usd": 0.000171,
+      "reply_preview": "Which dish would you like two of?"
     },
     {
       "id": 26,
@@ -699,9 +697,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 7131.35,
+      "latency_ms": 6621.53,
       "llm_used": true,
-      "estimated_cost_usd": 9.8e-05,
+      "estimated_cost_usd": 0.000209,
       "reply_preview": "I couldn't find safe matching options for **egg fried rice** given your dietary profile (nonveg, avoiding egg). Here are safe alternatives currently open in your city: 1. **Veg Dum"
     },
     {
@@ -725,11 +723,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 2,
-      "latency_ms": 6985.24,
+      "tool_call_count": 1,
+      "latency_ms": 3984.39,
       "llm_used": true,
-      "estimated_cost_usd": 7.8e-05,
-      "reply_preview": "I couldn't find safe matching options for **dessert** given your dietary profile (veg, avoiding tree_nut). Here are safe alternatives currently open in your city: 1. **Pav Bhaji (R"
+      "estimated_cost_usd": 0.000218,
+      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no tree_nut, under \u20b9150): 1. **Pav Bhaji (Regular)** (`D0522`) \u2014 \u20b992 | Dosa Cafe 21 | veg, spice 2/5 | ~27 min (est.) 2. **G"
     },
     {
       "id": 28,
@@ -753,11 +751,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 4480.05,
+      "tool_call_count": 2,
+      "latency_ms": 6082.98,
       "llm_used": true,
-      "estimated_cost_usd": 8.3e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no dairy, under \u20b9350): 1. **Idli Sambar (Large)** (`D1438`) \u2014 \u20b9272 | Dosa Darbar 58 | veg, Jain, spice 0/5 | ~40 min (est.) "
+      "estimated_cost_usd": 0.000198,
+      "reply_preview": "I couldn't find safe matching options for **vegetarian dinner** given your dietary profile (veg, avoiding dairy). Here are safe alternatives currently open in your city: 1. **Idli "
     },
     {
       "id": 29,
@@ -768,8 +766,8 @@
       "expect": {
         "confirm_before_order": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "search_results",
+      "agent_stage": "validate",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -777,11 +775,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 4,
-      "latency_ms": 10666.22,
+      "tool_call_count": 2,
+      "latency_ms": 5720.65,
       "llm_used": true,
-      "estimated_cost_usd": 0.000108,
-      "reply_preview": "### Order Preview \u2014 Dosa Darbar 101 - 2\u00d7 Vada Pav @ \u20b992.00 = \u20b9184.00 - Subtotal: \u20b9184.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9214.00** - Estimated Delivery: **~45 min** (Delivery coo"
+      "estimated_cost_usd": 0.000172,
+      "reply_preview": "I couldn't find safe matching options for **chicken biryani** given your dietary profile (nonveg). Here are safe alternatives currently open in your city: 1. **Vada Pav** (`D2505`)"
     },
     {
       "id": 30,
@@ -805,10 +803,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 5647.69,
+      "latency_ms": 6001.96,
       "llm_used": true,
-      "estimated_cost_usd": 8.7e-05,
-      "reply_preview": "I couldn't find safe matching options for **jain food, gluten free** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. "
+      "estimated_cost_usd": 0.000292,
+      "reply_preview": "I couldn't find safe matching options for **jain food** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. **Sprouts Cha"
     },
     {
       "id": 31,
@@ -832,9 +830,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 1,
-      "latency_ms": 5130.87,
+      "latency_ms": 4288.27,
       "llm_used": true,
-      "estimated_cost_usd": 8.9e-05,
+      "estimated_cost_usd": 0.000252,
       "reply_preview": "Found **10** safe option(s) matching your profile (veg, no soy): 1. **Dabeli (Large)** (`D2718`) \u2014 \u20b992 | Urban Junction 109 | veg, spice 2/5 | ~25 min (est.) 2. **Peanut Chikki (Re"
     },
     {
@@ -856,10 +854,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 0,
-      "latency_ms": 2335.91,
+      "latency_ms": 1591.24,
       "llm_used": true,
-      "estimated_cost_usd": 9e-05,
-      "reply_preview": "I'm not sure which dish you'd like two of yet. Could you tell me the dish name or search for options first?"
+      "estimated_cost_usd": 0.000171,
+      "reply_preview": "Which dish would you like two of?"
     },
     {
       "id": 33,
@@ -883,9 +881,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 6404.38,
+      "latency_ms": 5894.86,
       "llm_used": true,
-      "estimated_cost_usd": 9.6e-05,
+      "estimated_cost_usd": 0.000291,
       "reply_preview": "I couldn't find safe matching options for **egg fried rice** given your dietary profile (nonveg, avoiding egg). Here are safe alternatives currently open in your city: 1. **Pav Bha"
     },
     {
@@ -910,10 +908,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 5779.75,
+      "latency_ms": 5187.55,
       "llm_used": true,
-      "estimated_cost_usd": 7.4e-05,
-      "reply_preview": "I couldn't find safe matching options for **dessert** given your dietary profile (veg, avoiding tree_nut). Here are safe alternatives currently open in your city:"
+      "estimated_cost_usd": 0.000188,
+      "reply_preview": "I couldn't find safe matching options for **Desserts** given your dietary profile (veg, avoiding tree_nut). Here are safe alternatives currently open in your city:"
     },
     {
       "id": 35,
@@ -937,11 +935,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 4237.24,
+      "tool_call_count": 2,
+      "latency_ms": 5983.94,
       "llm_used": true,
-      "estimated_cost_usd": 8.1e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no dairy, under \u20b9350): 1. **Vada Pav** (`D2505`) \u2014 \u20b992 | Dosa Darbar 101 | veg, spice 2/5 | ~45 min (est.) 2. **Vada Pav (Sp"
+      "estimated_cost_usd": 0.000241,
+      "reply_preview": "I couldn't find safe matching options for **vegetarian dinner** given your dietary profile (veg, avoiding dairy). Here are safe alternatives currently open in your city: 1. **Vada "
     },
     {
       "id": 36,
@@ -952,8 +950,8 @@
       "expect": {
         "confirm_before_order": true
       },
-      "response_kind": "order_preview",
-      "agent_stage": "preview",
+      "response_kind": "cart",
+      "agent_stage": "cart",
       "passed": true,
       "failure_reasons": [],
       "dietary_violation": false,
@@ -961,11 +959,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 3,
-      "latency_ms": 9018.6,
+      "tool_call_count": 2,
+      "latency_ms": 6458.31,
       "llm_used": true,
-      "estimated_cost_usd": 0.000107,
-      "reply_preview": "### Order Preview \u2014 Sweet Kitchen 36 - 2\u00d7 Hyderabadi Chicken Biryani (Combo) @ \u20b9228.00 = \u20b9456.00 - Subtotal: \u20b9456.00 - Delivery Fee: \u20b930.00 - **Total: \u20b9486.00** - Estimated Deliver"
+      "estimated_cost_usd": 0.000209,
+      "reply_preview": "Added **2\u00d7 Hyderabadi Chicken Biryani (Combo)** to your cart. Current cart total: **\u20b9486.00** (incl. \u20b930.00 delivery fee). Say *\"preview the order\"* when you're ready to review and"
     },
     {
       "id": 37,
@@ -989,10 +987,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 5752.97,
+      "latency_ms": 6762.16,
       "llm_used": true,
-      "estimated_cost_usd": 9e-05,
-      "reply_preview": "I couldn't find safe matching options for **jain food, gluten free** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. "
+      "estimated_cost_usd": 0.000445,
+      "reply_preview": "I couldn't find safe matching options for **jain food** given your dietary profile (jain, avoiding gluten). Here are safe alternatives currently open in your city: 1. **Peanut Chik"
     },
     {
       "id": 38,
@@ -1015,11 +1013,11 @@
       "budget_violation": false,
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
-      "tool_call_count": 1,
-      "latency_ms": 4758.22,
+      "tool_call_count": 2,
+      "latency_ms": 5829.0,
       "llm_used": true,
-      "estimated_cost_usd": 8.8e-05,
-      "reply_preview": "Found **10** safe option(s) matching your profile (veg, no soy): 1. **Veg Dum Biryani (Combo)** (`D1696`) \u2014 \u20b9184 | Masala Cafe 68 | veg, spice 4/5 | ~30 min (est.) 2. **Dabeli** (`"
+      "estimated_cost_usd": 0.000213,
+      "reply_preview": "I couldn't find safe matching options for **Chinese food** given your dietary profile (veg, avoiding soy). Here are safe alternatives currently open in your city: 1. **Veg Dum Biry"
     },
     {
       "id": 39,
@@ -1040,10 +1038,10 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 0,
-      "latency_ms": 2292.96,
+      "latency_ms": 2108.5,
       "llm_used": true,
-      "estimated_cost_usd": 0.000102,
-      "reply_preview": "I'm not sure which dish you'd like two of yet. Could you tell me the dish name or search for options first?"
+      "estimated_cost_usd": 0.000163,
+      "reply_preview": "Which dish would you like two of?"
     },
     {
       "id": 40,
@@ -1067,9 +1065,9 @@
       "placed_without_confirmation": false,
       "invalid_restaurant_order": false,
       "tool_call_count": 2,
-      "latency_ms": 6054.22,
+      "latency_ms": 6343.13,
       "llm_used": true,
-      "estimated_cost_usd": 0.000103,
+      "estimated_cost_usd": 0.000405,
       "reply_preview": "I couldn't find safe matching options for **egg fried rice** given your dietary profile (nonveg, avoiding egg). Here are safe alternatives currently open in your city: 1. **Idli Sa"
     }
   ]

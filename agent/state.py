@@ -16,6 +16,7 @@ IntentType = Literal[
     "cancel_order",
     "clarify",
     "greeting",
+    "off_topic",
 ]
 
 
@@ -63,5 +64,6 @@ class AgentState(TypedDict, total=False):
     tool_traces: list[ToolTraceEntry]
     errors: list[str]
     llm_usage: dict[str, Any]
+    policy_decision: dict[str, Any]
     next_route: str
     mcp_transport: str

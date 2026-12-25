@@ -152,5 +152,6 @@ def run_agent_turn(
         "tool_traces": final_state.get("tool_traces") or [],
         "latency_ms": elapsed_ms,
         "llm_usage": final_state.get("llm_usage") or {},
+        "policy_decision": final_state.get("policy_decision") or {},
     }
     return redact_value(response)

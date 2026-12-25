@@ -62,28 +62,28 @@ The conversational agent ([agent/graph.py](agent/graph.py), [agent/nodes.py](age
 
 ```mermaid
 flowchart TD
-    START([User Message]) --> understand["understand\n(heuristic rules + LLM JSON assist)"]
-    understand -->|"greeting / ambiguous"| clarify["clarify\n(ask targeted question)"]
+    START([User Message]) --> understand["understand\n(deterministic confirm gate +\nLLM Policy Judge RouterDecision +\nheuristic fallback)"]
+    understand -->|"off_topic / greeting / ambiguous"| clarify["clarify\n(0 MCP tool calls:\nrefusal, greeting, or question)"]
     understand -->|"search / menu"| search["search\n(MCP: search_restaurants / get_menu)"]
     understand -->|"add / update / remove / view"| cart["cart\n(MCP: add_to_cart / view_cart\nor owner-scoped cart service)"]
     understand -->|"preview_order"| preview["preview\n(MCP: preview_order)"]
     understand -->|"confirm / reject / vague"| confirm["confirm\n(explicit + >₹2,000 gate;\nMCP: place_order)"]
     understand -->|"track / cancel"| track["track\n(MCP: track_order / cancel_order)"]
 
-    search --> validate["validate\n(re-check diet, allergens, budget)"]
-    validate -->|"auto_add_requested"| cart
-    validate -->|"browse"| END1([Reply + Dish Cards])
+    search --> validate["validate\n(re-check diet, allergens, budget;\nnever auto-add fallback substitute)"]
+    validate -->|"auto_add_requested\n& exact match"| cart
+    validate -->|"browse / alternatives"| END1([Reply + Dish Cards])
 
-    cart -->|"bulk order preview"| preview
-    cart -->|"normal update"| END2([Updated Cart])
+    cart -->|"bulk_preview_requested"| preview
+    cart -->|"normal add / update"| END2([Updated Cart])
 
-    clarify --> END3([Clarification])
+    clarify --> END3([Off-Topic / Greeting / Clarification])
     preview --> END4([Preview + Confirmation ID])
     confirm --> END5([Placed / Prompt / Discarded])
     track --> END6([Order Status])
 ```
 
-**State Persistence Across Turns**: `agent/runner.py` isolates multi-turn state by verified `user_id` — preserving `parsed_constraints`, `validated_dishes`, `last_added_item`, `current_cart`, `confirmation_id`, `pending_confirmation`, `high_value_prompted`, and `order_id`. Any cart mutation (via chat or direct REST/UI buttons) invalidates the pending preview immediately.
+**State Persistence Across Turns**: `agent/runner.py` isolates multi-turn state by verified `user_id` — preserving `parsed_constraints`, `validated_dishes`, `last_added_item`, `current_cart`, `confirmation_id`, `pending_confirmation`, `high_value_prompted`, `order_id`, and `policy_decision`. Prior search constraints carry forward **only when `is_refinement=true`**, preventing stale cuisine/price filters from triggering unrelated searches. Any cart mutation (via chat or direct REST/UI buttons) invalidates the pending preview immediately.
 
 ---
 
@@ -305,7 +305,7 @@ erDiagram
 | Decision | Chosen Approach | Benefit | Cost / Limitation | Production Evolution |
 | --- | --- | --- | --- | --- |
 | **MCP Deployment Topology** | Mount `/mcp` inside FastAPI (`MCP_MOUNT_IN_API=true`) and default agent client to authenticated in-process `mcp_server.call_tool(...)`, while also providing standalone `mcp_server/main.py` (`:8001`) | Zero extra hop latency locally, single-command startup, still runs the real registered MCP SDK tool pipeline | Agent and API share a process in default dev mode | Run `mcp_server` as a separate deployment with `MCP_SERVER_URL` (`transport="http"`) and internal network policies |
-| **Intent Parsing Strategy** | Deterministic heuristic parser as the safety-critical baseline, optionally enriched by structured JSON output from Groq/Gemini | Cannot be prompt-injected into skipping confirmation, misclassifying `"looks good"` as approval, or bypassing `clarify` rules; keeps unit tests offline & deterministic | Less flexible on unusual phrasing or typos than a pure LLM router | Keep deterministic confirmation/safety gates while expanding LLM extraction for nuanced search phrases and multi-item carts |
+| **Intent Parsing Strategy** | Pydantic-validated **LLM Router / Policy Judge** (`RouterDecision`) with deterministic confirmation safety gates (`_deterministic_confirm_guard`) and offline heuristic fallback | Scales to natural phrasing, novel dish names, and on-topic vs. off-topic policy (0 tool calls) without hardcoded dish lists; confirmation & `> ₹2,000` gates remain impossible to prompt-inject | Higher prompt token cost (~2.4× vs. minimal prompt) and requires LLM call per non-confirm turn | Keep deterministic safety gates; consider caching/smaller router model or post-response offline judge for evals |
 | **Search & Retrieval** | SQLAlchemy structured filtering on PostgreSQL (indexed `city`, `cuisine`, `is_open`, `veg_type`, `jain_friendly`, `price`, `spice_level`) | Exact constraint enforcement, zero vector-sync lag, no extra infra for 120 restaurants / 3,000 dishes | No semantic similarity (e.g. `"paneer biryani"` won't fuzzy-match `"paneer dum pulao"`) | Add PostgreSQL `pg_trgm` / full-text search first before introducing a vector store |
 | **Agent Session State** | In-memory dict keyed by verified `user_id` protected by a `threading.Lock` (`agent/runner.py`) | Zero extra latency or migration overhead for MVP | Lost on server restart; does not share state across multiple API replicas | Move session state to a `agent_sessions` PostgreSQL table or Redis with TTL |
 | **Allergen Storage** | Portable `JSON` array on `dishes` and `user_profiles`, filtered in Python after SQL pre-filtering | Works identically on PostgreSQL and SQLite `:memory:` tests; preserves `NULL` vs `[]` distinction | Cannot index individual allergen values with a relational FK or SQL `GIN` index | Migrate PostgreSQL column to `JSONB` with a `GIN` index or normalized `dish_allergens` join table for large catalogs |
@@ -314,7 +314,7 @@ erDiagram
 | **ETA Calculation** | Haversine great-circle distance ÷ configurable `25 km/h` average speed + explicit `15 min` fallback when coordinates are missing | Deterministic, transparent, zero third-party API dependency or cost | Ignores road topology, live traffic, and kitchen queue load | Integrate a routing/traffic API and store live kitchen load metrics while preserving the fallback flag |
 | **Cart Scope** | Single-restaurant active cart | Simple ETA, delivery fee, and restaurant-open check | Users cannot bundle items from two restaurants in one checkout | Split into per-restaurant sub-orders under a parent order group if required |
 | **Order Progression** | Controlled simulator endpoint (`POST /api/orders/{id}/advance`) with strict `ALLOWED_TRANSITIONS` map | Evaluators can reliably walk through `PLACED → ... → DELIVERED` without background flakiness | Does not model real courier webhooks or restaurant acceptance timeouts | Replace with event-driven status updates via message queue / webhooks |
-| **Database Portability** | Portable SQLAlchemy 2.x column types (`JSON`, `Numeric`, `DateTime(timezone=True)`) | Same models run on Neon PostgreSQL 18.7 and fast offline SQLite `:memory:` pytest suite (~1.8s) | Doesn't enforce PG-specific `FOR UPDATE` semantics or `JSONB` constraints inside SQLite tests | Add a CI job running `pytest` against a real PostgreSQL 16 service container |
+| **Database Portability** | Portable SQLAlchemy 2.x column types (`JSON`, `Numeric`, `DateTime(timezone=True)`) | Same models run on Neon PostgreSQL 18.7 and fast offline SQLite `:memory:` pytest suite (~5.3s for 34 tests) | Doesn't enforce PG-specific `FOR UPDATE` semantics or `JSONB` constraints inside SQLite tests | Add a CI job running `pytest` against a real PostgreSQL 16 service container |
 | **Cart Update/Remove Path in Agent** | `add_to_cart` and `view_cart` call MCP tools directly; `update_cart`/`remove_from_cart` call `cart_service` directly after resolving the user token | Preserves the exact 8 required MCP tools without expanding the MCP tool surface | Slightly asymmetric observability (update/remove don't emit a mutation MCP tool trace, only `view_cart`) | Add `update_cart_item` / `remove_cart_item` MCP tools if the tool contract allows extending beyond 8 tools |
 
 ---
@@ -322,5 +322,6 @@ erDiagram
 ## 6. Operational Notes
 
 - **Migrations & Seeding**: `alembic -c backend/alembic.ini upgrade head` and `python -m backend.app.services.seed` are idempotent and safe to rerun.
-- **Evaluation Baseline**: Latest recorded 40-intent run against Neon PostgreSQL 18.7 + Groq `openai/gpt-oss-20b` is stored in [evaluations/results/eval_report.md](evaluations/results/eval_report.md) (**39/40 passed**, `0` dietary/allergen/budget/unconfirmed/invalid-restaurant violations).
+- **Evaluation Baseline**: Latest recorded 40-intent run against Neon PostgreSQL 18.7 + Groq `openai/gpt-oss-20b` is stored in [evaluations/results/eval_report.md](evaluations/results/eval_report.md) (**40/40 passed**, `100.0%`, `0` dietary/allergen/budget/unconfirmed/invalid-restaurant violations, `1.45` avg MCP tool calls, `4,967.41 ms` avg latency, `$0.00943` est. total cost — improved from the earlier `39/40` / `6,750.41 ms` heuristic-first baseline).
+- **Automated Tests**: `pytest -v` passes **34/34 tests** covering auth, dataset ingestion, guardrails, ETA, cart, confirmation security, prompt injection, MCP tools, LLM Policy Judge, off-topic blocking, and stale-constraint isolation.
 - **Local Dev Routing**: Vite proxies `/api` and `/health` from `:5173` to FastAPI on `:8000` (configured in [frontend/vite.config.ts](frontend/vite.config.ts)).

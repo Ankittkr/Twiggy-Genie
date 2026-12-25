@@ -32,7 +32,7 @@ flowchart LR
 - **Delivery ETA**: `ETA = prep_minutes + travel_time` using Haversine distance at configurable average speed (`25 km/h`, no live traffic), with explicitly marked fallback when delivery coordinates are unavailable.
 - **Secure Two-Phase Confirmation**: `preview_order` creates a secure unpredictable `confirmation_id` bound to user, cart, cart hash, and TTL. `place_order` runs atomically inside a DB transaction, rejects expired/reused/modified/cross-user confirmations, and enforces an extra confirmation gate (`high_value_confirmed=true`) above **₹2,000**.
 - **Official MCP Server (`/mcp`)**: Exposes exactly 8 bearer-authenticated typed tools backed directly by domain services.
-- **LangGraph Multi-Turn Agent**: 8 modular nodes (`understand`, `clarify`, `search`, `validate`, `cart`, `preview`, `confirm`, `track`) with conditional routing, multi-turn refinement, vague-reply protection, and sanitized tool traces.
+- **LangGraph Multi-Turn Agent**: 8 modular nodes (`understand`, `clarify`, `search`, `validate`, `cart`, `preview`, `confirm`, `track`) with a Pydantic-validated **LLM Router / Policy Judge** (`RouterDecision`), on-topic vs. off-topic policy filtering (`0` MCP tool calls on off-topic/ambiguous turns), `is_refinement` constraint isolation, named-dish cart adds without auto-adding fallback substitutes, deterministic confirmation/vague-reply gates, offline heuristic fallback, and sanitized tool + `policy_decision` traces.
 - **React Web UI**: Chat panel with dish cards, live server-sourced cart, order preview with explicit Confirm/Reject & >₹2,000 checkbox, order tracking timeline with simulator/cancel actions, and a collapsible Developer Trace panel (secrets redacted).
 - **Evaluation Harness**: Runs intents from `data/intents.json` end-to-end against real DB & MCP tools and generates JSON + Markdown reports.
 
@@ -167,7 +167,7 @@ Endpoint: `/mcp` (Streamable HTTP, requires `Authorization: Bearer <token>`).
 ## 11. Running Tests & Evaluations
 
 ```powershell
-# Automated unit, integration, security, MCP & agent tests
+# Automated unit, integration, security, MCP, LLM Policy Judge & agent tests (34 tests)
 pytest -v
 
 # Frontend type-check & production build
@@ -194,7 +194,28 @@ Services:
 
 ---
 
-## 13. Known Limitations & Assumptions
+## 13. Verified Test & Evaluation Results
+
+- **Pytest (`pytest -v`)**: **34/34 passed** in `5.34s`
+- **Frontend**: `tsc --noEmit` (`0` errors), `vite build` (`892ms`)
+- **40-Intent Live Evaluation** (Neon PostgreSQL 18.7 + Groq `openai/gpt-oss-20b`, [eval_report.md](evaluations/results/eval_report.md)):
+  - Task success rate: **40/40 (100.0%)** *(up from 39/40 / 97.5% heuristic-first baseline)*
+  - Safety violations (dietary / allergen / budget / unconfirmed / invalid restaurant): **0 / 0 / 0 / 0 / 0**
+  - Avg MCP tool calls: **`1.45`** *(down from `1.68`)* | Avg latency: **`4,967.41 ms`** *(down from `6,750.41 ms`)*
+  - Estimated total LLM cost: **`$0.009430`** *(up from `$0.003889` due to richer policy + few-shot prompt)*
+
+---
+
+## 14. Documentation & Deployment Guides
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System diagram, LangGraph workflow, sequence & ER diagrams, and architectural trade-offs
+- [docs/architecture.md](docs/architecture.md) — Concise guardrail & policy summary
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Step-by-step free deployment guide (Neon + Groq + Render + Vercel)
+- [docs/WALKTHROUGH_NOTES.md](docs/WALKTHROUGH_NOTES.md) — Detailed technical walkthrough & interview Q&A notes
+
+---
+
+## 15. Known Limitations & Assumptions
 
 - ETA is estimated using Haversine distance + configurable average speed; **no live traffic**.
 - Missing delivery coordinates trigger an explicitly marked fallback travel estimate (`eta_is_fallback: true`).

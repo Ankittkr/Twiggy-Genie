@@ -167,7 +167,8 @@ Run these checks once both services are live:
 4. **End-to-end UI flow**:
    Open `https://twiggy-genie.vercel.app`:
    - Click **Create Profile & Start** (calls `POST /api/eval/token`)
-   - Send `"Find vegetarian food under ₹300"`
+   - Send `"what is the weather in delhi?"` (verify polite `off_topic` refusal with `0` MCP tool calls in Developer Trace)
+   - Send `"Find vegetarian food under ₹300"` or `"add chole bhature to the cart"`
    - Add an item → **Preview Order & ETA** → **Confirm & Place Order**
    - Verify the **Order Tracking** timeline and **Developer Trace** (no JWT/tokens exposed)
 
